@@ -1,10 +1,10 @@
-# Tool_ORC - 批量OCR图片识别工具
+# Tool_ORC - 批量OCR图片识别工具（本地化版）
 
 ## 📋 项目简介
 
-这是一个基于百度AI OCR API的批量图片识别工具,可以自动识别游戏装备截图中的属性信息,并导出到Excel文件。
+这是一个基于 **RapidOCR (PP-OCRv4 ONNX)** 的批量图片识别工具，技术路线对齐 [BetterGI](https://github.com/babalae/better-genshin-impact)，完全本地化运行，无需网络连接和 API 密钥。
 
-配套提供了AutoHotkey自动化截图脚本,可以快速批量获取游戏内装备截图。
+可以自动识别游戏装备截图中的属性信息，并导出到 Excel 文件。配套提供了 AutoHotkey 自动化截图脚本，可以快速批量获取游戏内装备截图。
 
 ## 🚀 快速开始
 
@@ -12,61 +12,30 @@
 
 - JDK 8 或更高版本
 - Maven 3.x
-- 百度AI开放平台账号
 
-### 2. 获取百度AI API密钥
+> ✅ 无需百度AI账号，无需网络连接，首次运行自动下载 OCR 模型到本地。
 
-1. 访问 [百度AI开放平台](https://ai.baidu.com/)
-2. 注册/登录账号
-3. 创建应用并获取 API Key 和 Secret Key
-4. 确保开通了通用文字识别服务
+### 2. 配置路径
 
-### 3. 配置环境变量
+在 `Main.java` 中修改以下常量：
 
-#### Windows (PowerShell)
+```java
+private static final String INPUT_DIRECTORY = "C:\\path\\to\\images";
+private static final String OUTPUT_PATH = "C:\\path\\to\\output";
+```
 
-powershell
-$env:BAIDU_OCR_API_KEY="your_api_key_here" 
-$env:BAIDU_OCR_SECRET_KEY="your_secret_key_here" 
-$env:OCR_INPUT_DIRECTORY="C:\path\to\images" 
-$env:OCR_OUTPUT_PATH="C:\path\to\output"
-
-#### Windows (CMD)
-
-cmd 
-set BAIDU_OCR_API_KEY=your_api_key_here 
-set BAIDU_OCR_SECRET_KEY=your_secret_key_here 
-set OCR_INPUT_DIRECTORY=C:\path\to\images 
-set OCR_OUTPUT_PATH=C:\path\to\output
-
-#### Linux/Mac
-
-bash 
-export BAIDU_OCR_API_KEY="your_api_key_here" 
-export BAIDU_OCR_SECRET_KEY="your_secret_key_here" 
-export OCR_INPUT_DIRECTORY="/path/to/images" 
-export OCR_OUTPUT_PATH="/path/to/output"
-
-**或者使用 `.env` 文件:**
-
-1. 复制 `env.example` 为 `.env`
-2. 编辑 `.env` 文件,填入你的配置
-3. 在IDE中配置加载 `.env` 文件(如使用EnvFile插件)
-
-### 4. 编译运行
+### 3. 编译运行
 
 bash 
 mvn clean package 
-java -jar target/tool-orc-2.0.0.jar
+java -jar target/tool-orc-3.0.0.jar
 
 ## ⚙️ 配置说明
 
-### 环境变量列表
+### 环境变量列表（可选）
 
 | 变量名 | 说明 | 必填 | 示例 |
 |--------|------|------|------|
-| `BAIDU_OCR_API_KEY` | 百度AI API Key | ✅ | `ut3e2NKOHs39J5KM0oZop6wD` |
-| `BAIDU_OCR_SECRET_KEY` | 百度AI Secret Key | ✅ | `qWb5OjvvxAtb510Ct21PAPqbDBUkaOSw` |
 | `OCR_INPUT_DIRECTORY` | 图片输入目录 | ✅ | `C:\Users\Desktop\images` |
 | `OCR_OUTPUT_PATH` | Excel输出路径 | ❌ | `C:\Users\Desktop\output` |
 
@@ -130,30 +99,30 @@ global SCREENSHOT_DELAY := 500 ; 截图间隔毫秒数
 
 ## 🔒 安全提示
 
-**重要:** 请勿将API密钥提交到代码仓库!
-
-- ✅ 使用环境变量存储敏感信息
-- ✅ 将 `.env` 文件添加到 `.gitignore`
-- ❌ 不要在代码中硬编码密钥
-- ❌ 不要提交包含真实密钥的配置文件
+**本项目完全本地化运行，不涉及任何 API 密钥。** 所有 OCR 推理均在本地完成，数据不会上传到任何服务器。
 
 ## 📝 功能特性
 
 - ✨ 批量处理图片文件
 - 🎯 智能识别装备属性
-- 📊 自动导出Excel文件
+- 📊 自动导出 Excel 文件
 - 🔄 支持重试机制
 - 📈 实时进度显示
 - 📸 配套自动化截图工具
+- 🌐 **完全本地化运行，无需网络**
+- ⚡ **本地 ONNX 推理，单张 0.3-1 秒**
 
 ## 🛠️ 技术栈
 
 - Java 8
 - Maven
-- 百度AI OCR API
-- Apache POI (Excel处理)
-- SLF4J + Logback (日志)
-- AutoHotkey v2.0 (自动化截图)
+- **RapidOCR (PP-OCRv4 ONNX)** - 本地 OCR 引擎
+- OpenCV - 图像处理
+- Apache POI - Excel 处理
+- SLF4J + Logback - 日志
+- AutoHotkey v2.0 - 自动化截图
+
+> 技术路线对齐 [BetterGI](https://github.com/babalae/better-genshin-impact)：PaddleOCR ONNX + OpenCV，完全离线部署。
 
 ## 📄 License
 
@@ -165,19 +134,6 @@ MIT License
 
 ---
 
-**注意:** 本项目仅供学习交流使用,请遵守相关API使用条款和游戏用户协议。
+**注意:** 本项目仅供学习交流使用，请遵守相关开源协议和游戏用户协议。
 
-创建 env.example 文件:
-
-# 环境变量配置示例
-# 复制此文件为 .env 并填入你的实际配置
-
-# 百度AI OCR API密钥
-BAIDU_OCR_API_KEY=your_api_key_here
-BAIDU_OCR_SECRET_KEY=your_secret_key_here
-
-# 图片输入目录（包含待识别图片的文件夹路径）
-OCR_INPUT_DIRECTORY=C:\\Users\\YourName\\Desktop\\images
-
-# Excel输出路径（可以是文件或目录）
-OCR_OUTPUT_PATH=C:\\Users\\YourName\\Desktop\\output
+OCR 模型首次运行时自动下载到 `models/rapidocr/` 目录，后续运行直接使用本地缓存。
